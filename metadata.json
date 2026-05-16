@@ -1,0 +1,8 @@
+{
+  "name": "The Beauty Hub & Spa",
+  "description": "A luxury, minimalist beauty salon booking platform with seamless WhatsApp integration and smooth UX.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
