@@ -1,8 +1,16 @@
 import React, { useState } from 'react';
-import { ChevronDown, ChevronUp, Plus } from 'lucide-react';
+import { ChevronDown, ChevronUp, Plus, Scissors, Feather, Sparkles, Eye, Flower2 } from 'lucide-react';
 import { MENU_CATEGORIES } from '../constants';
 import { cn, formatCurrency } from '../lib/utils';
-import { CartItem } from '../types';
+
+const ServiceIcon = ({ category }: { category?: string }) => {
+  const cat = category?.toUpperCase() || '';
+  if (cat.includes('HAIR') || cat.includes('BRAID') || cat.includes('WIG')) return <Scissors size={20} strokeWidth={1.5} />;
+  if (cat.includes('MASSAGE') || cat.includes('FEET')) return <Feather size={20} strokeWidth={1.5} />;
+  if (cat.includes('NAIL')) return <Sparkles size={20} strokeWidth={1.5} />;
+  if (cat.includes('BROW') || cat.includes('EYELASH') || cat.includes('FACIAL')) return <Eye size={20} strokeWidth={1.5} />;
+  return <Flower2 size={20} strokeWidth={1.5} />;
+};
 
 interface ServiceMenuProps {
   onAddToCart: (item: any) => void;
@@ -38,20 +46,23 @@ export const ServiceMenu: React.FC<ServiceMenuProps> = ({ onAddToCart }) => {
           return (
             <div 
               key={category.title}
-              className="border border-brand-accent/20 rounded-sm overflow-hidden bg-slate-50/95 backdrop-blur-sm"
+              className="border border-brand-accent/20 rounded-sm overflow-hidden bg-slate-50/95 backdrop-blur-sm shadow-sm"
             >
               <button
                 onClick={() => toggleCategory(category.title)}
-                className="w-full px-6 py-5 flex items-center justify-between group hover:bg-brand-accent/5 transition-colors"
+                className="w-full px-6 py-5 flex items-center justify-between group hover:bg-brand-accent/5 transition-colors text-left"
               >
-                <h3 className="text-sm font-bold uppercase tracking-[0.2em] text-brand-dark group-hover:text-brand-accent transition-colors text-left leading-relaxed max-w-[80%]">
+                <h3 className="text-sm font-bold uppercase tracking-[0.2em] text-brand-dark group-hover:text-brand-accent transition-colors leading-relaxed">
                   {category.title}
                 </h3>
-                {isExpanded ? (
-                  <ChevronUp className="text-brand-accent" size={20} />
-                ) : (
-                  <ChevronDown className="text-brand-dark/30" size={20} />
-                )}
+                <div className="flex items-center gap-4 text-brand-accent/30 group-hover:text-brand-accent transition-colors">
+                  <ServiceIcon category={category.title} />
+                  {isExpanded ? (
+                    <ChevronUp size={20} />
+                  ) : (
+                    <ChevronDown size={20} />
+                  )}
+                </div>
               </button>
 
               {isExpanded && (

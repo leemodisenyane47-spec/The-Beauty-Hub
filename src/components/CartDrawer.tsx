@@ -102,7 +102,8 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                       <span className="text-xs font-bold text-brand-dark min-w-[1rem] text-center">{item.quantity}</span>
                       <button 
                         onClick={() => onUpdateQuantity(item.id, 1)}
-                        className="p-1 hover:text-brand-accent transition-colors"
+                        className="p-1 hover:text-brand-accent transition-colors disabled:opacity-20"
+                        disabled={item.quantity >= 5}
                       >
                         <Plus size={14} />
                       </button>

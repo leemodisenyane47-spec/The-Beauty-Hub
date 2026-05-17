@@ -19,11 +19,11 @@ export const Hero: React.FC<HeroProps> = ({ onBookingClick }) => {
 
       <div className="relative z-10 text-center text-white px-6">
         <div>
-          <h2 className="text-5xl md:text-7xl font-serif mb-4 tracking-tight text-[#fff662]">
+          <h2 className="text-4xl sm:text-5xl md:text-7xl font-serif mb-4 tracking-tight text-[#fff662] leading-tight">
             Elevate Your <br />
             Natural Beauty
           </h2>
-          <p className="text-lg md:text-xl font-light tracking-wide max-w-2xl mx-auto opacity-90 uppercase text-[12px] tracking-[0.2em]">
+          <p className="text-sm md:text-xl font-light tracking-wide max-w-2xl mx-auto opacity-90 uppercase text-[10px] md:text-[12px] md:tracking-[0.2em] tracking-[0.1em]">
             A sanctuary of serenity and precision
           </p>
           <div className="mt-12">

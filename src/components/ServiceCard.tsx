@@ -12,7 +12,7 @@ interface ServiceCardProps {
 export const ServiceCard: React.FC<ServiceCardProps> = ({ service, onAddToCart, isInCart }) => {
   return (
     <div 
-      className="flex-shrink-0 w-80 group cursor-pointer"
+      className="flex-shrink-0 w-[280px] sm:w-80 group cursor-pointer"
     >
       <div className="relative aspect-[4/5] overflow-hidden rounded-sm mb-4">
         <img 

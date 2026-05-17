@@ -33,19 +33,20 @@ export default function App() {
       if (exists) {
         return prev.map(item => 
           item.id === service.id 
-            ? { ...item, quantity: item.quantity + 1 }
+            ? { ...item, quantity: Math.min(5, item.quantity + 1) }
             : item
         );
       }
       return [...prev, { ...service, quantity: 1 }];
     });
+    setIsBookingOpen(true);
   };
 
   const handleUpdateQuantity = (id: string, delta: number) => {
     setCartItems(prev => 
       prev.map(item => {
         if (item.id === id) {
-          const newQty = Math.max(1, item.quantity + delta);
+          const newQty = Math.max(1, Math.min(5, item.quantity + delta));
           return { ...item, quantity: newQty };
         }
         return item;
@@ -62,12 +63,12 @@ export default function App() {
     setIsBookingOpen(true);
   };
 
-  const handleConfirmBooking = (date: Date, time: string) => {
+  const handleConfirmBooking = (date: Date, time: string, personalData: { name: string; surname: string; phone: string }) => {
     const formattedDate = format(date, 'EEEE, MMMM do, yyyy');
     const serviceList = cartItems.map(item => `- ${item.name} x${item.quantity} (${item.duration})`).join('%0A');
     const totalPrice = cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
     
-    const message = `Hello The Beauty Hub & Spa!%0A%0AI would like to book the following appointment:%0A%0A*Services:*%0A${serviceList}%0A%0A*Preferred Date:* ${formattedDate}%0A*Preferred Time:* ${time}%0A*Estimated Total:* R${totalPrice}%0A%0APlease confirm if this slot is available. Thank you!`;
+    const message = `Hello The Beauty Hub & Spa!%0A%0A*Booking Request*%0A%0A*Name:* ${personalData.name} ${personalData.surname}%0A*Phone:* ${personalData.phone}%0A%0A*Services:*%0A${serviceList}%0A%0A*Preferred Date:* ${formattedDate}%0A*Preferred Time:* ${time}%0A*Estimated Total:* R${totalPrice}%0A%0APlease confirm if this slot is available. Thank you!`;
     
     const whatsappUrl = `https://wa.me/${SALON_INFO.whatsapp}?text=${message}`;
     window.open(whatsappUrl, '_blank');
@@ -82,7 +83,6 @@ export default function App() {
     <div className="min-h-screen bg-brand-primary selection:bg-brand-accent/30 selection:text-brand-dark">
       <Navbar 
         cartCount={cartCount} 
-        onOpenCart={() => setIsCartOpen(true)} 
         onBookingClick={() => setIsBookingOpen(true)}
       />
       
@@ -107,13 +107,13 @@ export default function App() {
               Explore our range of artisanal beauty treatments designed to nourish your body and soul.
             </p>
           </section>
-
+ 
           <CategoryTabs 
             categories={categories} 
             active={activeCategory} 
             onChange={setActiveCategory} 
           />
-
+ 
           <ServiceCarousel 
             services={SERVICES}
             activeCategory={activeCategory}
@@ -121,11 +121,11 @@ export default function App() {
             cartItems={cartItems}
           />
         </div>
-
+ 
         <div id="menu" className="bg-white/50">
           <ServiceMenu onAddToCart={handleAddToCart} />
         </div>
-
+ 
         <footer className="bg-black text-white py-24 px-6 overflow-hidden">
           <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-16">
             <div className="space-y-8">
@@ -147,7 +147,7 @@ export default function App() {
                 <p className="text-sm font-light text-white/70">Sun: Closed</p>
               </div>
             </div>
-
+ 
             <div className="space-y-6">
               <h4 className="uppercase text-[10px] tracking-[0.4em] text-brand-accent font-semibold">Contact</h4>
               <p className="text-sm font-light text-white/70">{SALON_INFO.phone}</p>
@@ -181,21 +181,17 @@ export default function App() {
           </div>
         </footer>
       </main>
-
-      <CartDrawer 
-        isOpen={isCartOpen}
-        onClose={() => setIsCartOpen(false)}
-        items={cartItems}
-        onRemove={handleRemoveFromCart}
-        onUpdateQuantity={handleUpdateQuantity}
-        onProceed={handleProceedToBooking}
-      />
-
+ 
       <BookingModal 
         isOpen={isBookingOpen}
         onClose={() => setIsBookingOpen(false)}
         onConfirm={handleConfirmBooking}
+        onAddToCart={handleAddToCart}
+        cartItems={cartItems}
+        onUpdateQuantity={handleUpdateQuantity}
+        onRemoveFromCart={handleRemoveFromCart}
       />
     </div>
+
   );
 }

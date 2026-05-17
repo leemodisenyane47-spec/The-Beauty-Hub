@@ -4,11 +4,10 @@ import { cn } from '../lib/utils';
 
 interface NavbarProps {
   cartCount: number;
-  onOpenCart: () => void;
   onBookingClick: () => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ cartCount, onOpenCart, onBookingClick }) => {
+export const Navbar: React.FC<NavbarProps> = ({ cartCount, onBookingClick }) => {
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-black border-b border-brand-accent/20">
       <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
@@ -20,27 +19,27 @@ export const Navbar: React.FC<NavbarProps> = ({ cartCount, onOpenCart, onBooking
           <img 
             src="/src/assets/images/logo-header.png" 
             alt="The Beauty Hub & Spa Logo" 
-            className="h-[60px] md:h-[82px] w-auto object-contain"
+            className="h-[40px] md:h-[60px] lg:h-[82px] w-auto object-contain"
             referrerPolicy="no-referrer"
           />
-          <div className="flex flex-col items-start hidden lg:flex">
-            <h1 className="text-xl font-light tracking-widest text-brand-accent uppercase leading-none">
+          <div className="flex flex-col items-start hidden sm:flex lg:flex">
+            <h1 className="text-sm md:text-lg lg:text-xl font-light tracking-widest text-brand-accent uppercase leading-none">
               The Beauty Hub <span className="text-brand-accent font-normal">& Spa</span>
             </h1>
-            <p className="text-[9px] uppercase tracking-[0.2em] text-white/50 mt-1">Minimalist Wellness & Care</p>
+            <p className="text-[7px] md:text-[9px] uppercase tracking-[0.2em] text-white/50 mt-1">Minimalist Wellness & Care</p>
           </div>
         </div>
 
-        <div className="flex items-center gap-4 md:gap-8">
+        <div className="flex items-center gap-2 md:gap-8">
           <button 
             onClick={onBookingClick}
-            className="hidden sm:block px-6 py-2 border border-brand-accent text-brand-accent text-[10px] font-bold uppercase tracking-[0.2em] hover:bg-brand-accent hover:text-white transition-all rounded-sm"
+            className="px-4 md:px-6 py-2 border border-brand-accent text-brand-accent text-[9px] md:text-[10px] font-bold uppercase tracking-[0.1em] md:tracking-[0.2em] hover:bg-brand-accent hover:text-white transition-all rounded-sm"
           >
             Book Now
           </button>
           
           <button 
-            onClick={onOpenCart}
+            onClick={onBookingClick}
             className="relative p-2 text-white hover:text-brand-accent transition-colors"
           >
             <ShoppingBag size={24} strokeWidth={1.5} />
