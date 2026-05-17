@@ -1,0 +1,56 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Master Deny-All Gate
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Global Helpers
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // 3. Validation Blueprints
+    function isValidBooking(data) {
+      return data.customerName is string && data.customerName.size() >= 2 && data.customerName.size() <= 100 &&
+             data.customerSurname is string && data.customerSurname.size() >= 2 && data.customerSurname.size() <= 100 &&
+             data.customerPhone is string && data.customerPhone.size() >= 10 && data.customerPhone.size() <= 20 &&
+             data.date is string && data.date.size() <= 100 &&
+             data.time is string && data.time.size() <= 50 &&
+             data.items is list && data.items.size() > 0 && data.items.size() <= 20 &&
+             data.totalPrice is number && data.totalPrice >= 0 &&
+             data.status in ['pending', 'confirmed', 'cancelled'] &&
+             data.createdAt is timestamp;
+    }
+
+    // 4. Booking Collection Rules
+    match /bookings/{bookingId} {
+      allow create: if (
+        isValidId(bookingId) &&
+        isValidBooking(incoming()) &&
+        incoming().status == 'pending' &&
+        incoming().createdAt == request.time &&
+        incoming().keys().hasAll(['customerName', 'customerSurname', 'customerPhone', 'date', 'time', 'items', 'totalPrice', 'status', 'createdAt']) &&
+        incoming().keys().size() == 9
+      );
+      
+      // Support staff or admins would need update access. For now, public can only create.
+      // If the user wants to see their bookings, we'd need auth and a userId check.
+      // For this specific request, we just need to "record the bookings".
+      allow read: if isSignedIn(); // Allow registered staff/users to read for now
+    }
+  }
+}

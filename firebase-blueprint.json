@@ -1,0 +1,28 @@
+{
+  "entities": {
+    "Booking": {
+      "title": "Booking",
+      "description": "Represents a salon service booking including customer details and selected services.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "The unique ID of the booking" },
+        "customerName": { "type": "string", "description": "Customer's first name" },
+        "customerSurname": { "type": "string", "description": "Customer's surname" },
+        "customerPhone": { "type": "string", "description": "Customer's phone number" },
+        "date": { "type": "string", "format": "date-time", "description": "Selected date for the booking" },
+        "time": { "type": "string", "description": "Selected time slot" },
+        "items": { "type": "array", "description": "List of services in the cart" },
+        "totalPrice": { "type": "number", "description": "Total price of the services" },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "cancelled"], "description": "Current status of the booking" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the booking was made" }
+      },
+      "required": ["customerName", "customerSurname", "customerPhone", "date", "time", "items", "totalPrice", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "bookings": {
+      "schema": "Booking",
+      "description": "Collection of all service bookings"
+    }
+  }
+}

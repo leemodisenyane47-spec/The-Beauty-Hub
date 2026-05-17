@@ -9,7 +9,7 @@ import { CartItem } from '../types';
 interface BookingModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onConfirm: (date: Date, time: string, personalData: { name: string; surname: string; phone: string }) => void;
+  onConfirm: (date: Date, time: string, personalData: { name: string; surname: string; phone: string }) => Promise<void> | void;
   onAddToCart: (item: any) => void;
   cartItems: CartItem[];
   onUpdateQuantity: (id: string, delta: number) => void;
@@ -80,11 +80,14 @@ export const BookingModal: React.FC<BookingModalProps> = ({
   const handleNextMonth = () => setCurrentMonth(addMonths(currentMonth, 1));
   const handlePrevMonth = () => setCurrentMonth(subMonths(currentMonth, 1));
 
-  const handleConfirm = () => {
+  const handleConfirm = async () => {
     if (isSubmitting || !isPersonalValid || !isScheduleValid || !isCartNotEmpty) return;
     setIsSubmitting(true);
-    onConfirm(selectedDate, selectedTime, personalData);
-    setTimeout(() => setIsSubmitting(false), 2000);
+    try {
+      await onConfirm(selectedDate!, selectedTime!, personalData);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   if (!isOpen) return null;

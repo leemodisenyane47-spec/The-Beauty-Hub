@@ -19,6 +19,7 @@ import { SERVICES, SALON_INFO } from './constants';
 import { Service, Category, CartItem } from './types';
 import { format } from 'date-fns';
 import { ServiceMenu } from './components/ServiceMenu';
+import { bookingService } from './services/bookingService';
 
 export default function App() {
   const [categories] = useState<Category[]>(['All', 'Facial', 'Massage', 'Nails', 'Hair']);
@@ -26,6 +27,10 @@ export default function App() {
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isBookingOpen, setIsBookingOpen] = useState(false);
+
+  useEffect(() => {
+    bookingService.testConnection();
+  }, []);
 
   const handleAddToCart = (service: Service) => {
     setCartItems(prev => {
@@ -63,10 +68,30 @@ export default function App() {
     setIsBookingOpen(true);
   };
 
-  const handleConfirmBooking = (date: Date, time: string, personalData: { name: string; surname: string; phone: string }) => {
+  const handleConfirmBooking = async (date: Date, time: string, personalData: { name: string; surname: string; phone: string }) => {
     const formattedDate = format(date, 'EEEE, MMMM do, yyyy');
     const serviceList = cartItems.map(item => `- ${item.name} x${item.quantity} (${item.duration})`).join('%0A');
     const totalPrice = cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    
+    // Save to Firestore
+    try {
+      await bookingService.createBooking({
+        customerName: personalData.name,
+        customerSurname: personalData.surname,
+        customerPhone: personalData.phone,
+        date: date.toISOString(),
+        time: time,
+        items: cartItems.map(item => ({
+          id: item.id,
+          name: item.name,
+          quantity: item.quantity,
+          price: item.price
+        })),
+        totalPrice
+      });
+    } catch (err) {
+      console.error("Failed to record booking in Firebase, but proceeding with WhatsApp.", err);
+    }
     
     const message = `Hello The Beauty Hub & Spa!%0A%0A*Booking Request*%0A%0A*Name:* ${personalData.name} ${personalData.surname}%0A*Phone:* ${personalData.phone}%0A%0A*Services:*%0A${serviceList}%0A%0A*Preferred Date:* ${formattedDate}%0A*Preferred Time:* ${time}%0A*Estimated Total:* R${totalPrice}%0A%0APlease confirm if this slot is available. Thank you!`;
     
