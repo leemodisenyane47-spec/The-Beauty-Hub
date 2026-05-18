@@ -1,7 +1,7 @@
 import { Service } from './types';
-import nailImage1 from '@/src/assets/images/regenerated_image_1778963959469.png';
-import nailImage2 from '@/src/assets/images/regenerated_image_1778963964095.png';
-import hairImage1 from '@/src/assets/images/regenerated_image_1778964791056.png';
+import nailImage1 from './assets/images/regenerated_image_1778963959469.png';
+import nailImage2 from './assets/images/regenerated_image_1778963964095.png';
+import hairImage1 from './assets/images/regenerated_image_1778964791056.png';
 
 export const SERVICES: Service[] = [
   {
