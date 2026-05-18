@@ -1,4 +1,5 @@
 import React from 'react';
+import heroImage from '../assets/images/regenerated_image_1778971622451.png';
 
 interface HeroProps {
   onBookingClick: () => void;
@@ -9,7 +10,7 @@ export const Hero: React.FC<HeroProps> = ({ onBookingClick }) => {
     <section className="relative h-[85vh] flex items-center justify-center overflow-hidden">
       <div className="absolute inset-0 z-0">
         <img 
-          src="/regenerated_image_1778971622451.png"
+          src={heroImage}
           alt="Salon Interior"
           className="w-full h-full object-cover grayscale-[0.2]"
           referrerPolicy="no-referrer"
