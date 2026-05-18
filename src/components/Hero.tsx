@@ -1,5 +1,5 @@
 import React from 'react';
-import heroImage from '../assets/images/regenerated_image_1778971622451.png';
+import heroImage from '@/src/assets/images/regenerated_image_1778971622451.png';
 
 interface HeroProps {
   onBookingClick: () => void;

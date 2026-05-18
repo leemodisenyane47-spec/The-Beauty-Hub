@@ -1,7 +1,7 @@
 import React from 'react';
 import { ShoppingBag, Menu } from 'lucide-react';
 import { cn } from '../lib/utils';
-import logo from '../assets/images/logo-header.png';
+import logo from '@/src/assets/images/logo-header.png';
 
 interface NavbarProps {
   cartCount: number;
