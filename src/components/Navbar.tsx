@@ -1,7 +1,6 @@
 import React from 'react';
 import { ShoppingBag, Menu } from 'lucide-react';
 import { cn } from '../lib/utils';
-import logo from '../assets/images/logo-header.png';
 
 interface NavbarProps {
   cartCount: number;
@@ -18,7 +17,7 @@ export const Navbar: React.FC<NavbarProps> = ({ cartCount, onBookingClick }) => 
         
         <div className="flex items-center gap-4">
           <img 
-            src={logo} 
+            src="/logo-header.png" 
             alt="The Beauty Hub & Spa Logo" 
             className="h-[40px] md:h-[60px] lg:h-[82px] w-auto object-contain"
             referrerPolicy="no-referrer"

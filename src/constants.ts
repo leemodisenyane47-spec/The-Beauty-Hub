@@ -1,7 +1,4 @@
 import { Service } from './types';
-import nailImage1 from './assets/images/regenerated_image_1778963959469.png';
-import nailImage2 from './assets/images/regenerated_image_1778963964095.png';
-import hairImage1 from './assets/images/regenerated_image_1778964791056.png';
 
 export const SERVICES: Service[] = [
   {
@@ -47,7 +44,7 @@ export const SERVICES: Service[] = [
     price: 55,
     duration: '45 min',
     category: 'Nails',
-    image: nailImage1,
+    image: '/regenerated_image_1778963959469.png',
   },
   {
     id: 'n2',
@@ -56,7 +53,7 @@ export const SERVICES: Service[] = [
     price: 65,
     duration: '60 min',
     category: 'Nails',
-    image: nailImage2,
+    image: '/regenerated_image_1778963964095.png',
   },
   {
     id: 'h1',
@@ -74,7 +71,7 @@ export const SERVICES: Service[] = [
     price: 45,
     duration: '40 min',
     category: 'Hair',
-    image: hairImage1,
+    image: '/regenerated_image_1778964791056.png',
   }
 ];
 
