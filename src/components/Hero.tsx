@@ -9,7 +9,7 @@ export const Hero: React.FC<HeroProps> = ({ onBookingClick }) => {
     <section className="relative h-[85vh] flex items-center justify-center overflow-hidden">
       <div className="absolute inset-0 z-0">
         <img 
-          src="/src/assets/images/regenerated_image_1778971622451.png"
+          src="/regenerated_image_1778971622451.png"
           alt="Salon Interior"
           className="w-full h-full object-cover grayscale-[0.2]"
           referrerPolicy="no-referrer"

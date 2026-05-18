@@ -17,7 +17,7 @@ export const Navbar: React.FC<NavbarProps> = ({ cartCount, onBookingClick }) => 
         
         <div className="flex items-center gap-4">
           <img 
-            src="/src/assets/images/logo-header.png" 
+            src="/logo-header.png" 
             alt="The Beauty Hub & Spa Logo" 
             className="h-[40px] md:h-[60px] lg:h-[82px] w-auto object-contain"
             referrerPolicy="no-referrer"
