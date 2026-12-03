@@ -1,9 +1,9 @@
 {
   "projectId": "the-beauty-hub-and-spa",
-  "appId": "1:1041218270275:web:18b4390af2e12b0613d0f6",
-  "apiKey": "AIzaSyCEy1rSPZjbetXuf8u3b1ywKGpHTb5pnC8",
+  "appId": "",
+  "apiKey": ",
   "authDomain": "the-beauty-hub-and-spa.firebaseapp.com",
-  "firestoreDatabaseId": "ai-studio-19682921-9162-4bec-b072-2c26c1d6879a",
+  "firestoreDatabaseId": "",
   "storageBucket": "the-beauty-hub-and-spa.firebasestorage.app",
   "messagingSenderId": "1041218270275",
   "measurementId": ""
