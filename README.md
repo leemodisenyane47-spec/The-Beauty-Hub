@@ -18,3 +18,4 @@ View your app in AI Studio: https://ai.studio/apps/19682921-9162-4bec-b072-2c26c
 2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
 3. Run the app:
    `npm run dev`
+So i used AI studio to procure most of the functional code and then i test the security, most of the security is me that is code i sourced from other AI platforms for cross monitoring.  
